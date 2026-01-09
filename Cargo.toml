@@ -1,0 +1,55 @@
+[package]
+name = "Discord-Webhook-Proxy"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.74"
+authors = ["Series"]
+description = "High-performance proxy for Discord webhooks with automatic rate limiting and retry handling. Built in Rust."
+repository = "https://github.com/serieshr/Discord-Webhook-Proxy"
+license = "CC0-1.0"
+keywords = ["discord-webhook-api"]
+readme = "README.md"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+
+reqwest = { version = "0.11", features = ["json", "multipart"] }
+
+serde = { version = "1.0", features = ["derive"] }
+sonic-rs = "0.3"
+serde_json = "1.0"
+
+governor = "0.6"
+nonzero_ext = "0.3"
+
+dashmap = "5.5"
+ahash = "0.8"
+compact_str = "0.8"
+itoa = "1.0"
+
+bytes = "1.5"
+memchr = "2.7"
+
+anyhow = "1.0"
+thiserror = "1.0"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+dotenvy = "0.15"
+
+tower = { version = "0.4", features = ["limit"] }
+tower-http = { version = "0.5", features = ["trace", "cors"] }
+
+mimalloc = { version = "0.1", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.release.build-override]
+opt-level = 3
