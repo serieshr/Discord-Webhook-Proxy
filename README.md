@@ -3,7 +3,7 @@
 <p>
     <img src="https://img.shields.io/github/languages/top/serieshr/Discord-Webhook-Proxy">
     <img src="https://img.shields.io/github/license/serieshr/Discord-Webhook-Proxy">
-    <a href="https://discord.gg/HjJCwm5">
+    <a href="https://discord.gg/series">
       <img src="https://img.shields.io/discord/1063944832403390517?logo=discord&logoColor=white"
         alt="Join our Discord"></a>
 </p>
